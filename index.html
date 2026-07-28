@@ -8,8 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:#0d0f14;--surface:#13161d;--border:#1e222e;--text:#e8eaf0;--muted:#5a6070;
-    --accent:#f5a623;--green:#2ecc71;--red:#e74c3c;--blue:#4a9eff;--purple:#9b59b6;
+    --bg:#F6F4EF;--surface:#FFFFFF;--border:#E3DED3;--text:#1F3A10;--muted:#8A9179;
+    --accent:#FF6B35;--deep:#2D5016;--green:#52B788;--amber:#F77F00;
+    --red:#D64545;--blue:#2F6F8F;--purple:#8B6BB1;
+    --shadow:0 1px 2px rgba(31,58,16,.04),0 4px 16px rgba(31,58,16,.06);
     --font-mono:'Space Mono',monospace;--font-body:'DM Sans',sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -18,9 +20,9 @@
   /* UPLOAD */
   #upload-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:28px;}
   .upload-logo{font-family:var(--font-mono);font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;}
-  .upload-title{font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--accent);letter-spacing:-1px;}
+  .upload-title{font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--deep);letter-spacing:-1px;}
   .upload-zone{width:480px;border:2px dashed var(--border);border-radius:12px;padding:48px 32px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
-  .upload-zone:hover,.upload-zone.drag-over{border-color:var(--accent);background:rgba(245,166,35,.04);}
+  .upload-zone:hover,.upload-zone.drag-over{border-color:var(--accent);background:rgba(255,107,53,.06);}
   .upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
   .upload-icon{font-size:40px;margin-bottom:16px;display:block;}
   .upload-zone p{color:var(--muted);font-size:14px;line-height:1.6;}
@@ -32,10 +34,10 @@
 
   /* VIEWER (sem upload) */
   #viewer-screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:20px;}
-  .viewer-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px 48px;text-align:center;max-width:440px;}
+  .viewer-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:40px 48px;text-align:center;max-width:440px;}
   .viewer-title{font-family:var(--font-mono);font-size:14px;color:var(--accent);letter-spacing:2px;margin-bottom:12px;}
   .viewer-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
-  .btn-viewer{background:var(--accent);border:none;color:#000;font-family:var(--font-mono);font-size:11px;font-weight:700;padding:10px 20px;border-radius:6px;cursor:pointer;letter-spacing:1px;}
+  .btn-viewer{background:var(--deep);border:none;color:#fff;font-family:var(--font-mono);font-size:11px;font-weight:700;padding:10px 20px;border-radius:6px;cursor:pointer;letter-spacing:1px;}
   .viewer-last{font-family:var(--font-mono);font-size:10px;color:var(--muted);}
 
   /* DASHBOARD */
@@ -44,7 +46,7 @@
   /* HEADER */
   .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border);}
   .header-left{display:flex;align-items:baseline;gap:16px;}
-  .header-title{font-family:var(--font-mono);font-size:15px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;}
+  .header-title{font-family:var(--font-mono);font-size:15px;font-weight:700;letter-spacing:2px;color:var(--deep);text-transform:uppercase;}
   .header-sub{font-size:12px;color:var(--muted);font-family:var(--font-mono);}
   .header-right{display:flex;align-items:center;gap:10px;}
   .last-update{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-align:right;line-height:1.6;}
@@ -52,7 +54,7 @@
   .btn-sm:hover{border-color:var(--accent);color:var(--accent);}
   .btn-sm input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;}
   .btn-sm.btn-green{border-color:var(--green);color:var(--green);}
-  .btn-sm.btn-green:hover{background:var(--green);color:#000;}
+  .btn-sm.btn-green:hover{background:var(--green);color:#fff;}
 
   /* SINCRONIZAÇÃO */
   .sync-bar{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
@@ -66,15 +68,15 @@
   .progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s;}
 
   /* FILTROS */
-  .filter-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px;}
+  .filter-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px;box-shadow:var(--shadow);}
   .filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .filter-row+.filter-row{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
   .filter-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;width:55px;flex-shrink:0;}
   .filter-chips{display:flex;gap:5px;flex-wrap:wrap;flex:1;}
   .chip{background:var(--bg);border:1px solid var(--border);color:var(--muted);font-family:var(--font-mono);font-size:10px;padding:4px 11px;border-radius:4px;cursor:pointer;transition:all .15s;letter-spacing:1px;white-space:nowrap;}
   .chip:hover{border-color:var(--accent);color:var(--text);}
-  .chip.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700;}
-  .chip.cd-chip.active{background:var(--blue);border-color:var(--blue);color:#000;}
+  .chip.active{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700;}
+  .chip.cd-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
   .select-wrap{position:relative;flex:1;max-width:300px;}
   .select-wrap select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:var(--font-mono);font-size:10px;padding:6px 10px;border-radius:4px;cursor:pointer;appearance:none;outline:none;}
   .select-wrap::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:10px;}
@@ -83,23 +85,23 @@
 
   /* KPIs */
   .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
-  .kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;}
+  .kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:var(--shadow);}
   .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
   .kpi-card.kpi-total::before{background:var(--accent);}
   .kpi-card.kpi-var::before{background:var(--blue);}
   .kpi-card.kpi-neg::before{background:var(--red);}
-  .kpi-card.kpi-zero::before{background:var(--purple);}
+  .kpi-card.kpi-zero::before{background:var(--amber);}
   .kpi-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
   .kpi-value{font-family:var(--font-mono);font-size:28px;font-weight:700;line-height:1;margin-bottom:5px;}
   .kpi-card.kpi-total .kpi-value{color:var(--accent);}
   .kpi-card.kpi-neg .kpi-value{color:var(--red);}
-  .kpi-card.kpi-zero .kpi-value{color:var(--purple);}
+  .kpi-card.kpi-zero .kpi-value{color:var(--amber);}
   .kpi-meta{font-size:11px;color:var(--muted);}
 
   /* GRIDS */
   .mid-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
   .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .chart-card,.table-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;}
+  .chart-card,.table-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:var(--shadow);}
   .chart-title,.table-title{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
   .badge-count{background:var(--red);color:#fff;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;}
   .svg-chart{width:100%;overflow:visible;}
@@ -109,7 +111,7 @@
   .bar-label{font-family:var(--font-mono);font-size:10px;color:var(--muted);width:90px;flex-shrink:0;text-align:right;}
   .bar-track{flex:1;height:20px;background:var(--bg);border-radius:3px;overflow:hidden;}
   .bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width .6s cubic-bezier(.16,1,.3,1);}
-  .bar-fill span{font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.7);}
+  .bar-fill span{font-family:var(--font-mono);font-size:9px;color:#fff;font-weight:700;}
   .bar-val{font-family:var(--font-mono);font-size:10px;width:70px;flex-shrink:0;}
 
   /* LISTAS */
@@ -126,7 +128,7 @@
   .anomaly-note{font-size:10px;color:var(--red);font-family:var(--font-mono);margin-top:8px;display:flex;align-items:center;gap:6px;}
   .dot-red{width:6px;height:6px;background:var(--red);border-radius:50%;display:inline-block;flex-shrink:0;}
   .no-data{color:var(--muted);font-size:12px;font-family:var(--font-mono);text-align:center;padding:20px;}
-  .tooltip{position:fixed;background:#1e222e;border:1px solid var(--border);padding:8px 12px;border-radius:6px;font-family:var(--font-mono);font-size:11px;pointer-events:none;z-index:999;display:none;}
+  .tooltip{position:fixed;background:var(--text);color:#fff;border:1px solid var(--text);padding:8px 12px;border-radius:6px;font-family:var(--font-mono);font-size:11px;pointer-events:none;z-index:999;display:none;}
 </style>
 </head>
 <body>
@@ -275,7 +277,7 @@ const SB_KEY  = 'sb_publishable_UesAJVghFryXyGIM7KtB8g_fDDaE6Lj';
 const TABELA  = 'estoque_caixas';
 
 const PRODUTOS = ['CAIXA PLASTICA MODELO M','CAIXA PLASTICA MODELO P','CAIXA PLASTICA MODELO G','CAIXA PLASTICA MODELO VERDE','CAIXA PLASTICA MODELO CARADORI'];
-const CORES_MIX = {'M':'#f5a623','P':'#4a9eff','G':'#2ecc71','VERDE':'#1abc9c','CARADORI':'#9b59b6'};
+const CORES_MIX = {'M':'#FF6B35','P':'#2F6F8F','G':'#52B788','VERDE':'#2D5016','CARADORI':'#8B6BB1'};
 const CD_KEYWORDS = ['CD-','CD_','_CD','-CD','ETP ','Oba CD'];
 
 let allData = [];
@@ -372,29 +374,29 @@ async function inserirLote(rows) {
 async function salvarNoSupabase() {
   if (!dadosParaSalvar || dadosParaSalvar.length === 0) return;
 
-  // Todas as datas presentes na planilha (não só a mais recente)
+  // Descobrir qual data está no upload atual (data mais recente da planilha)
   const datas = [...new Set(dadosParaSalvar.map(r => r.data_str))].sort();
+  const dataHoje = datas[datas.length - 1];
 
   document.getElementById('btn-salvar').disabled = true;
   document.getElementById('progress-wrap').style.display = 'flex';
+  document.getElementById('progress-label').textContent = `Apagando ${fmtDate(dataHoje)}...`;
 
   try {
-    // Para cada dia da planilha: apaga o que existir e regrava
-    for (const dia of datas) {
-      document.getElementById('progress-label').textContent = `Apagando ${fmtDate(dia)}...`;
-      await deletarDia(dia);
+    // 1. Apaga somente o dia mais recente da planilha
+    await deletarDia(dataHoje);
 
-      const linhasDoDia = dadosParaSalvar.filter(r => r.data_str === dia);
-      document.getElementById('progress-label').textContent = `Gravando ${fmtDate(dia)} · ${linhasDoDia.length} registros...`;
-      await inserirLote(linhasDoDia);
-    }
+    // 2. Insere as linhas do dia
+    const linhasDoDia = dadosParaSalvar.filter(r => r.data_str === dataHoje);
+    document.getElementById('progress-label').textContent = `Gravando ${linhasDoDia.length} registros...`;
+    await inserirLote(linhasDoDia);
 
-    // Recarrega do servidor para sincronizar tudo
+    // 3. Recarrega do servidor para sincronizar tudo
     document.getElementById('progress-label').textContent = 'Sincronizando...';
     await carregarDoSupabase();
     inicializarDashboard();
 
-    document.getElementById('sync-ultima').textContent = `Salvo agora · ${datas.length} dia(s) · até ${fmtDate(datas[datas.length-1])}`;
+    document.getElementById('sync-ultima').textContent = `Salvo agora · ${fmtDate(dataHoje)}`;
     setSyncStatus('online');
   } catch(e) {
     alert('Erro ao salvar: ' + e.message);
@@ -453,30 +455,10 @@ function excelSerialToStr(serial) {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
 }
 
-function parseDataCelula(v) {
-  if (v === null || v === undefined || v === '') return null;
-  // Número serial do Excel
-  if (typeof v === 'number') return excelSerialToStr(v);
-  // Texto: tenta formatos comuns
-  const s = String(v).trim();
-  let m;
-  // DD/MM/AAAA ou DD-MM-AAAA
-  if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/))) {
-    let [_, d, mo, y] = m;
-    if (y.length === 2) y = '20' + y;
-    return `${y}-${mo.padStart(2,'0')}-${d.padStart(2,'0')}`;
-  }
-  // AAAA-MM-DD (com ou sem hora)
-  if ((m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/))) {
-    const [_, y, mo, d] = m;
-    return `${y}-${mo.padStart(2,'0')}-${d.padStart(2,'0')}`;
-  }
-  return null;
-}
-
 function processarPlanilha(rows, fileName) {
   const parsed = rows.map(r => {
-    const dateStr = parseDataCelula(r['DATA']);
+    const serial = r['DATA'];
+    const dateStr = (typeof serial === 'number') ? excelSerialToStr(serial) : null;
     return {
       dateStr,
       empresa: String(r['Código Empresa'] || ''),
@@ -503,8 +485,7 @@ function processarPlanilha(rows, fileName) {
   modoUpload = true;
   document.getElementById('btn-salvar').style.display = '';
   document.getElementById('last-update').innerHTML = `PLANILHA<br>${fileName}`;
-  const diasLidos = [...new Set(parsed.map(r => r.dateStr))].sort();
-  setStatus(`${parsed.length} registros · ${diasLidos.length} dia(s): ${diasLidos.map(d=>d.slice(8,10)+'/'+d.slice(5,7)).join(', ')} · clique em SALVAR NO SERVIDOR`, 'ok');
+  setStatus(`${parsed.length} registros lidos · clique em SALVAR NO SERVIDOR`, 'ok');
 
   inicializarDashboard();
   document.getElementById('upload-screen').style.display = 'none';
@@ -704,8 +685,8 @@ function renderLineChart(serie, diaRef) {
   const P = {t:16,r:8,b:28,l:8};
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML = `<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#f5a623" stop-opacity=".2"/>
-    <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#FF6B35" stop-opacity=".2"/>
+    <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
   </linearGradient></defs>`;
   if (serie.length < 2) return;
 
@@ -730,7 +711,7 @@ function renderLineChart(serie, diaRef) {
   let ln=`M ${xS(0)} ${yS(vals[0])}`;
   serie.forEach((s,i)=>{ if(i>0) ln+=` L ${xS(i)} ${yS(s.total)}`; });
   const le=document.createElementNS('http://www.w3.org/2000/svg','path');
-  le.setAttribute('d',ln); le.setAttribute('fill','none'); le.setAttribute('stroke','#f5a623'); le.setAttribute('stroke-width','2'); svg.appendChild(le);
+  le.setAttribute('d',ln); le.setAttribute('fill','none'); le.setAttribute('stroke','#FF6B35'); le.setAttribute('stroke-width','2'); svg.appendChild(le);
 
   // Linha vertical no dia selecionado
   if (diaRef) {
@@ -738,7 +719,7 @@ function renderLineChart(serie, diaRef) {
     if (idx>=0) {
       const vl=document.createElementNS('http://www.w3.org/2000/svg','line');
       vl.setAttribute('x1',xS(idx)); vl.setAttribute('y1',P.t); vl.setAttribute('x2',xS(idx)); vl.setAttribute('y2',H-P.b);
-      vl.setAttribute('stroke','rgba(245,166,35,.3)'); vl.setAttribute('stroke-width','1'); vl.setAttribute('stroke-dasharray','3,3');
+      vl.setAttribute('stroke','rgba(255,107,53,.35)'); vl.setAttribute('stroke-width','1'); vl.setAttribute('stroke-dasharray','3,3');
       svg.appendChild(vl);
     }
   }
@@ -750,8 +731,8 @@ function renderLineChart(serie, diaRef) {
     const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('cx',xS(i)); c.setAttribute('cy',yS(s.total));
     c.setAttribute('r', isAnom||isRef ? 5 : 3);
-    c.setAttribute('fill', isAnom ? '#e74c3c' : isRef ? '#fff' : '#f5a623');
-    if (isRef) { c.setAttribute('stroke','#f5a623'); c.setAttribute('stroke-width','2'); }
+    c.setAttribute('fill', isAnom ? '#D64545' : isRef ? '#FFFFFF' : '#FF6B35');
+    if (isRef) { c.setAttribute('stroke','#FF6B35'); c.setAttribute('stroke-width','2'); }
     c.style.cursor='pointer';
     c.addEventListener('mouseenter',()=>{
       tooltip.style.display='block';
@@ -767,7 +748,7 @@ function renderLineChart(serie, diaRef) {
     if(i%step!==0 && i!==serie.length-1) return;
     const t=document.createElementNS('http://www.w3.org/2000/svg','text');
     t.setAttribute('x',xS(i)); t.setAttribute('y',H-4); t.setAttribute('text-anchor','middle');
-    t.setAttribute('fill','#5a6070'); t.setAttribute('font-size','9'); t.setAttribute('font-family','Space Mono,monospace');
+    t.setAttribute('fill','#8A9179'); t.setAttribute('font-size','9'); t.setAttribute('font-family','Space Mono,monospace');
     t.textContent=s.data.slice(8,10)+'/'+s.data.slice(5,7);
     svg.appendChild(t);
   });
@@ -785,7 +766,7 @@ function renderBarChart(mix) {
   const maxV=Math.max(...Object.values(mix).map(Math.abs));
   Object.entries(mix).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
     const pct=maxV>0?(Math.abs(v)/maxV*100):0;
-    const cor=v<0?'var(--red)':(CORES_MIX[k]||'#4a9eff');
+    const cor=v<0?'var(--red)':(CORES_MIX[k]||'#2F6F8F');
     const row=document.createElement('div'); row.className='bar-row';
     row.innerHTML=`<div class="bar-label">MOD. ${k}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${cor}"><span>${v.toLocaleString('pt-BR')}</span></div></div>
